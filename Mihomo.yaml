@@ -251,10 +251,16 @@ rule-providers:
     interval: 86400
 
 proxy-groups:
+  - name: ⚡ 自动选择
+    type: url-test
+    include-all: true
+    url: https://www.gstatic.com/generate_204
+    interval: 300
   - name: 🚀 常规代理
     type: select
     include-all: true
     proxies:
+      - ⚡ 自动选择
       - DIRECT
   - name: 🌐 国际流媒体
     type: select
